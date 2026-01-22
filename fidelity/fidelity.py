@@ -809,15 +809,17 @@ class FidelityAutomation:
             # Click on the drop down
             self.page.query_selector("#dest-acct-dropdown").click()
 
-            if (not self.page.get_by_role("option").filter(has_text=account.upper()).is_visible()):
+            options = self.page.get_by_role("option").filter(has_text=account.upper())
+            if (not options.first.is_visible()):
                 # Reload the page and hit the drop down again
                 # This is to prevent a rare case where the drop down is empty
                 print("Reloading...")
                 self.page.reload()
                 # Click on the drop down
                 self.page.query_selector("#dest-acct-dropdown").click()
+                options = self.page.get_by_role("option").filter(has_text=account.upper())
             # Find the account to trade under
-            self.page.get_by_role("option").filter(has_text=account.upper()).click()
+            options.first.click()
 
             # Enter the symbol
             self.page.get_by_label("Symbol", exact=True).click()
@@ -1500,4 +1502,3 @@ def validate_stocks(stocks: list):
                 print("value: float")
                 return False
     return True
-
